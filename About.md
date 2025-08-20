@@ -55,21 +55,7 @@ Collectors:
 - Store and retrieve collected inputs.
 - Handle conditional logic for enabling/disabling instruments.
 
----
-
-### 3. **Conditional Logic (`models/conditions.py`, `collection/matchers.py`, `collection/resolvers.py`)**
-
-- **Condition**: Specifies when an instrument is enabled, using a data getter string (e.g., `instrument:123`).
-- **ConditionGroup**: Allows grouping of conditions/cases for complex logic.
-- **Case**: Implements specific matching logic (e.g., input must match, be greater than, etc.).
-- **Matchers**: Functions for each case type (e.g., `all_suggested`, `greater_than`, etc.).
-- **Resolvers**: Classes that fetch data for conditions:
-  - `InstrumentResolver`: Gets inputs for a referenced instrument.
-  - `AttributeResolver`: Traverses attributes to fetch data.
-  - `DebugResolver`: Evaluates Python expressions.
-
-
-### 4. Collectors are the heart of the data collection logic. You can extend them for custom workflows:
+Collectors are the heart of the data collection logic. You can extend them for custom workflows:
 
 Custom Collector Example
 ```
@@ -84,6 +70,23 @@ class MyCustomCollector(BaseCollector):
 ```
 - You can override methods like get_instruments, is_instrument_allowed, clean_data, or store to implement custom business rules.
 - Register your collector and use it in your views or API endpoints.
+
+Note:
+Custom collectors are automatically registered when their class is defined and the module is imported. You do not need to instantiate the class for registration—just ensure your collector does not set __noregister__ = True.
+
+---
+
+### 3. **Conditional Logic (`models/conditions.py`, `collection/matchers.py`, `collection/resolvers.py`)**
+
+- **Condition**: Specifies when an instrument is enabled, using a data getter string (e.g., `instrument:123`).
+- **ConditionGroup**: Allows grouping of conditions/cases for complex logic.
+- **Case**: Implements specific matching logic (e.g., input must match, be greater than, etc.).
+- **Matchers**: Functions for each case type (e.g., `all_suggested`, `greater_than`, etc.).
+- **Resolvers**: Classes that fetch data for conditions:
+  - `InstrumentResolver`: Gets inputs for a referenced instrument.
+  - `AttributeResolver`: Traverses attributes to fetch data.
+  - `DebugResolver`: Evaluates Python expressions.
+
 ---
 
 ## How to Use
